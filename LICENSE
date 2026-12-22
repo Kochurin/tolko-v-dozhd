@@ -19,7 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-The license does not cover the SkyrimVPN name and logo (src/img/skyrim-logo.png),
-the fonts in src/fonts (SIL Open Font License 1.1) or weather data (MET Norway,
-NLOD 2.0 and CC BY 4.0).
