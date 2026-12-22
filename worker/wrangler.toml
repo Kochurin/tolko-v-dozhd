@@ -1,0 +1,16 @@
+name = "tolko-v-dozhd"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tolko-v-dozhd"
+database_id = "00000000-0000-0000-0000-000000000000" # заменить на выданный wrangler d1 create
+
+[vars]
+SAJTY = "https://kochurin.github.io"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+# Секреты, не в файле: wrangler secret put SOL ; wrangler secret put ADMIN

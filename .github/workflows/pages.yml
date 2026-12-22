@@ -1,0 +1,51 @@
+name: Сайт
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  sborka:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      # Кэш нужен, чтобы не спрашивать MET повторно раньше срока
+      - uses: actions/cache@v4
+        with:
+          path: pogoda-kesh
+          key: pogoda-${{ github.run_id }}
+          restore-keys: pogoda-
+      - run: npm run pogoda
+      - run: npm run build
+        env:
+          REKLAMA: ${{ vars.REKLAMA || '1' }}
+          API: ${{ vars.API }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  vykladka:
+    needs: sborka
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4

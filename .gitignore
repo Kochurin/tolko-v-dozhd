@@ -1,0 +1,10 @@
+node_modules/
+dist/
+pogoda-kesh/
+zapusk/
+graphify-out/
+.claude/
+.wrangler/
+.dev.vars
+.env*
+*.log

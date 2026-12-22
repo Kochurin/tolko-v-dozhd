@@ -1,0 +1,13 @@
+{
+  "name": "tolko-v-dozhd",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "pogoda": "node scripts/pogoda.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=22" }
+}
